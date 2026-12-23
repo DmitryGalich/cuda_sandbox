@@ -1,0 +1,23 @@
+{
+	"name": "Existing Docker Compose (Extend)",
+	"dockerComposeFile": [
+		"../docker-compose.yml",
+		"docker-compose.yml"
+	],
+	"service": "cuda_runner",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"llvm-vs-code-extensions.vscode-clangd",
+				"ms-vscode.cmake-tools",
+				"twxs.cmake",
+				"nvidia.nsight-vscode-edition",
+				"vadimcn.vscode-lldb",
+				"ms-vscode.cpptools"
+			]
+		}
+	},
+
+	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}"
+}

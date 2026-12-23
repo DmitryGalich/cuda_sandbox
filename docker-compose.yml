@@ -1,0 +1,17 @@
+name: cuda_sandbox
+
+services:
+  cuda_runner:
+    build: cuda_runner
+    container_name: cuda_runner
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
