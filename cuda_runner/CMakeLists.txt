@@ -10,4 +10,5 @@ set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 set(CMAKE_CUDA_FLAGS_DEBUG "${CMAKE_CUDA_FLAGS_DEBUG} -G")
 set(CMAKE_CUDA_ARCHITECTURES native)
 
-add_executable(${PROJECT_NAME} main.cu)
+add_subdirectory(show_config)
+add_subdirectory(hello_world)
