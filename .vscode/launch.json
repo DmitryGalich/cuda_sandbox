@@ -42,6 +42,27 @@
                 }
             ],
             "preLaunchTask": "CMake: build"
+        },
+        {
+            "name": "arrays_sum",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/arrays_sum/arrays_sum",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "CMake: build"
         }
     ]
 }

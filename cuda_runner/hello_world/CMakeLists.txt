@@ -1,1 +1,2 @@
-add_executable(hello_world main.cu)
+cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME TARGET_NAME)
+add_executable(${TARGET_NAME} main.cu)
