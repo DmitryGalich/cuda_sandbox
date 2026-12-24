@@ -1,7 +1,7 @@
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME TARGET_NAME)
 
 add_library(${TARGET_NAME}
-        cpu.h
+        cpu.hpp
         cpu.cpp
 )
 

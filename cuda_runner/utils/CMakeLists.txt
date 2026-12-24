@@ -1,9 +1,9 @@
 cmake_path(GET CMAKE_CURRENT_SOURCE_DIR FILENAME TARGET_NAME)
 
 add_library(${TARGET_NAME}
-        utils.h
+        utils.hpp
         utils.cpp
-        cuda_utils.h
+        cuda_utils.cuh
         cuda_utils.cu
 )
 

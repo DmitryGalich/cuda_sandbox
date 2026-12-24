@@ -1,5 +1,6 @@
-#include "cpu.h"
-#include "utils.h"
+#include "cpu.hpp"
+#include "gpu.cuh"
+#include "utils.hpp"
 
 int main()
 {

@@ -1,1 +1,1 @@
-#include "cuda_utils.h"
+#include "cuda_utils.cuh"
