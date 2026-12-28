@@ -4,7 +4,7 @@ add_subdirectory(cpu)
 add_subdirectory(gpu)
 
 add_executable(${TARGET_NAME} 
-                main.cpp
+                main.cu
             )
 target_link_libraries(${TARGET_NAME} 
     Utils::Utils
