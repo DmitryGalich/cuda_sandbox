@@ -18,7 +18,7 @@ namespace gpu
         template <gpu::Addable T>
         __global__ void sum_arrays(const T *a, const T *b, T *result, int n)
         {
-            int i = blockIdx.x * blockDim.x + threadIdx.x;
+            size_t i = blockIdx.x * blockDim.x + threadIdx.x;
 
             if (i < n)
             {
@@ -38,6 +38,11 @@ namespace gpu
 
         const auto [bigger, smaller] = (a.size() >= b.size()) ? std::pair{a, b} : std::pair{b, a};
 
+        if (smaller.empty())
+        {
+            return std::vector<T>(bigger.begin(), bigger.end());
+        }
+
         T *d_a, *d_b, *d_result;
         cudaMalloc(&d_a, get_size_in_bytes(a));
         cudaMalloc(&d_b, get_size_in_bytes(b));
@@ -47,10 +52,10 @@ namespace gpu
         cudaMemcpy(d_b, b.data(), get_size_in_bytes(b), cudaMemcpyHostToDevice);
 
         const auto kernel_config = gpu_utils::get_kernel_config(bigger.size());
-        detail::sum_arrays<<<kernel_config.grid, kernel_config.block>>>(d_a, d_b, d_result, bigger.size());
+        detail::sum_arrays<<<kernel_config.grid, kernel_config.block>>>(d_a, d_b, d_result, smaller.size());
 
-        std::vector<T> result(bigger.size());
-        cudaMemcpy(result.data(), d_result, bigger.size(), cudaMemcpyDeviceToHost);
+        std::vector<T> result(bigger.begin(), bigger.end());
+        cudaMemcpy(result.data(), d_result, get_size_in_bytes(smaller), cudaMemcpyDeviceToHost);
 
         cudaFree(d_a);
         cudaFree(d_b);

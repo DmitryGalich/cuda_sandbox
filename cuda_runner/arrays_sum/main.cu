@@ -4,7 +4,7 @@
 
 int main()
 {
-       const int count = 10'000'000'000'000;
+       const int count = 10'000'000;
 
        std::vector<float> a(count, 1.0f);
        std::vector<float> b(count, 2.0f);
