@@ -7,9 +7,11 @@ namespace utils
 {
     struct ScopedTimer
     {
-        std::chrono::steady_clock::time_point start{std::chrono::steady_clock::now()};
+        std::chrono::steady_clock::time_point start_{std::chrono::steady_clock::now()};
+        int64_t *elapsed_{nullptr};
 
     public:
+        ScopedTimer(int64_t *elapsed = nullptr);
         ~ScopedTimer();
     };
 
