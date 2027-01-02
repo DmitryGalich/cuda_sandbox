@@ -4,6 +4,13 @@
 
 namespace gpu_utils
 {
+       struct GpuMetrics
+       {
+              float h2d_ms = 0.0f;
+              float kernel_ms = 0.0f;
+              float d2h_ms = 0.0f;
+       };
+
 #define CUDA_CHECK(call)                                                   \
        do                                                                  \
        {                                                                   \
